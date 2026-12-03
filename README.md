@@ -4,6 +4,12 @@
 
 # Mnemosyne Companion
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="mnemosyne-companion — A study companion for Mnemosyne Materia Medica — 100 polycrest remedies as poetic pearls, keynotes and spaced-repetition drills." width="100%">
+</p>
+<!-- visual:end -->
+
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
 
 <!-- shot:start -->
