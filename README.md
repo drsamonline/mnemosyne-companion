@@ -6,7 +6,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="mnemosyne-companion — A study companion for Mnemosyne Materia Medica — 100 polycrest remedies as poetic pearls, keynotes and spaced-repetition drills." width="100%">
+  <img src="assets/readme/card.svg" alt="mnemosyne-companion: A study companion for Mnemosyne Materia Medica - 100 polycrest remedies as poetic pearls, keynotes and spaced-repetition drills." width="100%">
 </p>
 <!-- visual:end -->
 
