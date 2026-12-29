@@ -11,13 +11,17 @@
 const { spawnSync } = require("child_process");
 const path = require("path");
 
-const SUITES = ["smoke.test.js"];
+/* The smoke suite takes a page path; without one it looks for index.html at the repository root, which
+ * this repository does not have — its page is docs/play/index.html. */
+const SUITES = [["smoke.test.js", ["docs/play/index.html"]]];
 let passed = 0, failed = 0, broke = 0;
 
-SUITES.forEach(function (name) {
-  const run = spawnSync(process.execPath, [path.join(__dirname, "tests", name)], { encoding: "utf8", timeout: 300000 });
+SUITES.forEach(function (entry) {
+  const name = entry[0];
+  const run = spawnSync(process.execPath, [path.join(__dirname, "tests", name)].concat(entry[1]), { encoding: "utf8", timeout: 300000 });
   const out = String(run.stdout || "") + String(run.stderr || "");
-  const re = /(\d+)\/(\d+) assertions passed/g;
+  /* The suite prints "8/8 passed" — a fraction, not the "N/M assertions passed" this runner looked for. */
+  const re = /(\d+)\/(\d+) passed/g;
   let m;
   while ((m = re.exec(out))) { passed += Number(m[1]); failed += Number(m[2]) - Number(m[1]); }
   if (run.status !== 0) {

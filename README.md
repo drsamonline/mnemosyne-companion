@@ -183,5 +183,5 @@ Nothing is gated behind it: no accounts, no tracking, no network requests.
 
 ```
 node test-node.js
-0 passed, 1 failed
+8 passed, 0 failed
 ```
