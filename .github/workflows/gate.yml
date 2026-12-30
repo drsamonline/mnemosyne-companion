@@ -22,8 +22,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      # No package.json in this repository: the page suite needs happy-dom and nothing else, so it is
+      # installed by name with --no-save. `npm install` with no argument stops on ENOENT.
       - name: Install happy-dom, which the page suite needs
-        run: npm install --no-audit --no-fund
+        run: npm install --no-save happy-dom
       - name: The five checks, pinned to gate-kit's canonical commit
         run: |
           git clone --quiet https://github.com/drsamonline/gate-kit /tmp/gate-kit
