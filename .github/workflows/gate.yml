@@ -26,6 +26,8 @@ jobs:
       # installed by name with --no-save. `npm install` with no argument stops on ENOENT.
       - name: Install happy-dom, which the page suite needs
         run: npm install --no-save happy-dom
+      - name: Every file the page loads is in the worker's cache list
+        run: node tools/check-sw.mjs
       - name: The five checks, pinned to gate-kit's canonical commit
         run: |
           git clone --quiet https://github.com/drsamonline/gate-kit /tmp/gate-kit
